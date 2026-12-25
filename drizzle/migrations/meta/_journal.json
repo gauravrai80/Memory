@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797859335150,
+      "tag": "0000_create_archive_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797865972946,
+      "tag": "0001_favourite_people_and_memory_visibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797964540927,
+      "tag": "0002_media_captions_and_download_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797965858032,
+      "tag": "0003_tighten_profile_and_file_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797965959947,
+      "tag": "0004_bind_role_check_to_caller",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797967026141,
+      "tag": "0005_temporary_orphaned_test_file_cleanup",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797967071585,
+      "tag": "0006_remove_temporary_orphaned_test_file_cleanup",
+      "breakpoints": true
+    }
+  ]
+}

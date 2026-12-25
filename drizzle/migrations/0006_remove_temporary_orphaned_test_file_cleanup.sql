@@ -1,0 +1,1 @@
+DROP POLICY "Temporary cleanup delete of orphaned test files" ON storage.objects; DROP POLICY "Temporary cleanup read of orphaned test files" ON storage.objects;

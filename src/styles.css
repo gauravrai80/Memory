@@ -1,0 +1,285 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-olive: var(--olive);
+  --color-brown: var(--brown);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", "Iowan Old Style", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+  --shadow-print: 0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent),
+    0 10px 24px -14px color-mix(in oklab, var(--ink) 45%, transparent);
+  --animate-page-in: page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-spin-slow: spin-slow 22s linear infinite;
+  --animate-drift: drift 7s ease-in-out infinite;
+}
+
+:root {
+  --radius: 0.125rem;
+  /* Palette: ivory #F4EFE6, beige #E9DFD1, charcoal #292923, terracotta #A65338,
+     olive #66705B, brown #96765C */
+  --background: oklch(0.954 0.013 82.4);
+  --foreground: oklch(0.279 0.011 107.1);
+  --paper: oklch(0.98 0.009 84.6);
+  --ink: oklch(0.279 0.011 107.1);
+  --olive: oklch(0.53 0.034 128.3);
+  --brown: oklch(0.59 0.055 60.5);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.538 0.117 38.6);
+  --primary-foreground: oklch(0.98 0.009 84.6);
+  --secondary: oklch(0.908 0.022 76.5);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.908 0.022 76.5);
+  --muted-foreground: oklch(0.471 0.018 94.4);
+  --accent: oklch(0.908 0.022 76.5);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.474 0.109 39.4);
+  --destructive-foreground: oklch(0.98 0.009 84.6);
+  --border: oklch(0.851 0.03 77.5);
+  --input: oklch(0.79 0.035 75);
+  --ring: oklch(0.538 0.117 38.6);
+  --chart-1: var(--primary);
+  --chart-2: var(--olive);
+  --chart-3: var(--brown);
+  --chart-4: var(--ink);
+  --chart-5: oklch(0.851 0.03 77.5);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/* A dark, cinematic room: the same tokens, inverted, so every control inside adapts. */
+.room {
+  --background: oklch(0.279 0.011 107.1);
+  --foreground: oklch(0.954 0.013 82.4);
+  --card: oklch(0.32 0.012 105);
+  --card-foreground: oklch(0.954 0.013 82.4);
+  --popover: oklch(0.32 0.012 105);
+  --popover-foreground: oklch(0.954 0.013 82.4);
+  --secondary: oklch(0.34 0.012 105);
+  --secondary-foreground: oklch(0.954 0.013 82.4);
+  --muted: oklch(0.34 0.012 105);
+  --muted-foreground: oklch(0.76 0.02 85);
+  --accent: oklch(0.38 0.014 105);
+  --accent-foreground: oklch(0.954 0.013 82.4);
+  --border: oklch(0.954 0.013 82.4 / 18%);
+  --input: oklch(0.954 0.013 82.4 / 30%);
+  --primary: oklch(0.6 0.125 40);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Paper grain laid over the whole page */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.28;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 28%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Small mono label used for metadata and section markers */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* A printed photograph: paper border and a soft contact shadow */
+@utility print {
+  background-color: var(--paper);
+  padding: 0.5rem 0.5rem 0;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-print);
+}
+
+/* A strip of masking tape across the top of a print */
+@utility tape {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: -0.7rem;
+    left: 50%;
+    width: 5.5rem;
+    height: 1.5rem;
+    transform: translateX(-50%) rotate(-3deg);
+    background: color-mix(in oklab, var(--brown) 32%, var(--secondary));
+    opacity: 0.85;
+    z-index: 2;
+  }
+}
+
+/* Film sprocket edge */
+@utility sprockets {
+  background-image: radial-gradient(circle, var(--background) 0 2.5px, transparent 3px);
+  background-size: 14px 14px;
+  background-position: center;
+  background-repeat: repeat-x;
+}
+
+/* Hollow display lettering */
+@utility outlined {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-stroke-color: color-mix(in oklab, var(--foreground) 55%, transparent);
+}
+
+@utility rule-double {
+  border-top: 1px solid var(--ink);
+  box-shadow: 0 3px 0 -2px var(--ink);
+}
